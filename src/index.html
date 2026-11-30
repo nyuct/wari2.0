@@ -81,6 +81,24 @@
       pointer-events: none;
       z-index: 999;
     }
+    .lastSection {
+      position: relative;
+      overflow: hidden;
+    }
+    .lastVideo {
+      width: 100%;
+    }
+    .lastImages {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .lastZoom {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+    }
   </style>
 </head>
 
@@ -184,14 +202,11 @@
       @@include('partials/pundalikTemple.html')
     </section>
   </main>
-  <div>
-    <img src="../images/last-image.png" width="100%" alt="" srcset="">
+  <div class="lastSection">
+      <video class="lastVideo" src="./images/black-hole.mp4" muted autoplay loop ></video>
+      <img class="lastImages" src="./images/lastImage.png" />
+      <img class="lastZoom" src="./images/lastZoom.png" />
   </div>
-  <section class="bg-white">
-    <div class="lastBye">
-      Some journeys have no end.
-    </div>
-  </section>
   <audio id="bgAudio" src="../audio/pundalik-audio.mp3" autoplay muted></audio>
   <script src="js/script.js"></script>
 </body>

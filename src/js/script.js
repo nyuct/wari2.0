@@ -135,30 +135,45 @@ ScrollTrigger.create({
   start: "top center",
   end: "bottom center",
   scrub: true,
-
+  
   onUpdate: self => {
     const progress = self.progress; // 0 → 1 ONLY inside pathway
-
+    
     if (progress <= 0.5) {
       // 🌘 Waning → 🌑
       const p = progress * 2;
-
+      
       mask.style.right = "-5%";
       mask.style.left = "auto";
-
+      
       mask.style.transform = `translateX(${p * 120}%)`;
-
+      
       // moon.style.filter = `brightness(${1 + p})`;
     } else {
       // 🌑 → 🌒 Waxing
       const p = (progress - 0.5) * 2;
-
+      
       mask.style.left = "-5%";
       mask.style.right = "auto";
-
+      
       mask.style.transform = `translateX(${(1 - p) * -120}%)`;
-
+      
       // moon.style.filter = `brightness(${p})`;
     }
   },
 });
+
+
+let lastSection = gsap.timeline({
+  scrollTrigger: {
+    trigger: ".lastSection",
+    start: "top top",
+    end: "500% bottom",
+    markers: true,
+    scrub: true, 
+    pin: true
+  },
+});
+lastSection.fromTo("body", { "--overlay-opacity": 0 } , {"--overlay-opacity" : 0}, "a");
+lastSection.to(".lastImages", { top: "-3270px" }, "a");
+lastSection.to(".lastZoom", { scale: 7.5 }, "a");
