@@ -38,6 +38,7 @@
       }
 
     }
+
     .moon-container {
       position: fixed;
       top: 50px;
@@ -70,6 +71,7 @@
       transform: translateX(100%);
       transition: transform 0.1s linear;
     }
+
     body::before {
       content: "";
       display: block;
@@ -81,23 +83,31 @@
       pointer-events: none;
       z-index: 999;
     }
+
     .lastSection {
       position: relative;
       overflow: hidden;
     }
+
     .lastVideo {
       width: 100%;
     }
+
     .lastImages {
       position: absolute;
       left: 50%;
       transform: translateX(-50%);
+      /* top: -3270px; */
     }
+
     .lastZoom {
       position: absolute;
       top: 0;
       left: 0;
       width: 100%;
+      scale: 8;
+      height: 100%;
+
     }
   </style>
 </head>
@@ -115,7 +125,8 @@
     @@include('partials/sobatiSec.html')
     @@include('partials/pundalikTxt.html')
 
-    <div class="bg-1 section-animation">
+    <div class="bg-none section-animation">
+      <div class="bg-1 section-animation-inner"></div>
       <div class="fadeUp text-animation bg-text">
         Journeys usually start with a destination in mind. But what about those that don’t seek a
         destination but an eternity. Answering the call of the Lord is a divine pull. And the journeys they invoke are
@@ -198,14 +209,14 @@
     <section class="section-animation">
       @@include('partials/cinematic-scroll.html')
     </section>
-    <section class="section-animation">
+    <section class="">
       @@include('partials/pundalikTemple.html')
     </section>
   </main>
   <div class="lastSection">
-      <video class="lastVideo" src="./images/black-hole.mp4" muted autoplay loop ></video>
-      <img class="lastImages" src="./images/lastImage.png" />
-      <img class="lastZoom" src="./images/lastZoom.png" />
+    <video class="lastVideo" src="./images/black-hole.mp4" muted autoplay loop></video>
+    <img class="lastImages" src="./images/lastImage.png" />
+    <img class="lastZoom" src="./images/lastZoom.png" />
   </div>
   <audio id="bgAudio" src="../audio/pundalik-audio.mp3" autoplay muted></audio>
   <script src="js/script.js"></script>

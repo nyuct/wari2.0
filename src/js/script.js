@@ -70,7 +70,7 @@ gsap.utils.toArray(".section-animation").forEach(el => {
     .timeline({
       scrollTrigger: {
         trigger: el,
-        start: "top 60%",
+        start: "top 100%",
         end: "bottom 75%",
         scrub: true,
         markers: false,
@@ -80,6 +80,21 @@ gsap.utils.toArray(".section-animation").forEach(el => {
     .to(el, { opacity: 1, duration: 2, ease: "none" })
     .to(el, { opacity: 0, duration: 1, ease: "power2.in" });
 });
+gsap.timeline({
+  scrollTrigger: {
+    trigger: ".section-animation",
+    start: "top 50%",
+    end: "bottom 100%",
+    scrub: true,
+    markers: false,
+  },
+}).fromTo(
+  ".section-animation-inner",
+  { clipPath: "circle(27.2% at 50% 100%)" },
+  { clipPath: "circle(100.1% at 50% 81%)", ease: "none" },
+);
+
+
 const audio = document.getElementById("bgAudio");
 
 function playBgAudio() {
@@ -106,8 +121,6 @@ ScrollTrigger.create({
   onEnterBack: playBgAudio, // also play when scrolling up into center (reverse)
 });
 
-
-
 // Moon Effect
 // visibility code
 const moonContainer = document.querySelector(".moon-container");
@@ -122,10 +135,10 @@ let moonTimeline = gsap.timeline({
   },
 });
 // moonTimeline.fromTo("body", { "--overlay-opacity": 0 } , {"--overlay-opacity" : 0},"a");
+moonTimeline.fromTo("body", { "--overlay-opacity": 0 }, { "--overlay-opacity": 0, duration: 0.01 });
 moonTimeline.to(moonContainer, { opacity: 1000 }, "a");
-moonTimeline.fromTo("body", { "--overlay-opacity": 0.5 } , {"--overlay-opacity" : -0.5}, "a");
-moonTimeline.fromTo("body", { "--overlay-opacity": -0.5 } , {"--overlay-opacity" : 0.5}, "b");
-// moonTimeline.fromTo("body", { "--overlay-opacity": 0 } , {"--overlay-opacity" : 0.5}, "c");
+moonTimeline.fromTo("body", { "--overlay-opacity": 0.5 }, { "--overlay-opacity": -0.5 }, "a");
+moonTimeline.fromTo("body", { "--overlay-opacity": -0.5 }, { "--overlay-opacity": 0.5 }, "b");
 
 const moon = document.querySelector(".moon");
 const mask = document.querySelector(".mask");
@@ -135,45 +148,44 @@ ScrollTrigger.create({
   start: "top center",
   end: "bottom center",
   scrub: true,
-  
+
   onUpdate: self => {
     const progress = self.progress; // 0 → 1 ONLY inside pathway
-    
+
     if (progress <= 0.5) {
       // 🌘 Waning → 🌑
       const p = progress * 2;
-      
+
       mask.style.right = "-5%";
       mask.style.left = "auto";
-      
+
       mask.style.transform = `translateX(${p * 120}%)`;
-      
+
       // moon.style.filter = `brightness(${1 + p})`;
     } else {
       // 🌑 → 🌒 Waxing
       const p = (progress - 0.5) * 2;
-      
+
       mask.style.left = "-5%";
       mask.style.right = "auto";
-      
+
       mask.style.transform = `translateX(${(1 - p) * -120}%)`;
-      
+
       // moon.style.filter = `brightness(${p})`;
     }
   },
 });
 
-
 let lastSection = gsap.timeline({
   scrollTrigger: {
     trigger: ".lastSection",
-    start: "top top",
+    start: "top 0px",
     end: "500% bottom",
     markers: true,
-    scrub: true, 
-    pin: true
+    scrub: true,
+    pin: true,
   },
 });
-lastSection.fromTo("body", { "--overlay-opacity": 0 } , {"--overlay-opacity" : 0}, "a");
-lastSection.to(".lastImages", { top: "-3270px" }, "a");
-lastSection.to(".lastZoom", { scale: 7.5 }, "a");
+lastSection.fromTo("body", { "--overlay-opacity": 0 }, { "--overlay-opacity": 0 }, "a");
+lastSection.to(".lastImages", { top: "-3070px" }, "a");
+lastSection.to(".lastZoom", { scale: 1 }, "a");
