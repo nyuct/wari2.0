@@ -46,7 +46,6 @@
       width: 120px;
       height: 120px;
       z-index: 1000;
-      opacity: 0;
     }
 
     .moon {
@@ -63,10 +62,10 @@
     .mask {
       position: absolute;
       top: 0;
-      right: -15%;
+      right: 100%;
       width: 100%;
       height: 100%;
-      background: radial-gradient(circle at center, black 65%, transparent 66%);
+      background: #000;
       border-radius: 50%;
       transform: translateX(100%);
       transition: transform 0.1s linear;
@@ -80,6 +79,7 @@
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, var(--overlay-opacity, 0));
+      transition: background 0.2s linear;
       pointer-events: none;
       z-index: 999;
     }
@@ -218,7 +218,13 @@
     <img class="lastImages" src="./images/lastImage.png" />
     <img class="lastZoom" src="./images/lastZoom.png" />
   </div>
-  <audio id="bgAudio" src="../audio/pundalik-audio.mp3" autoplay muted></audio>
+
+  <audio id="bgAudio" src="../audio/pundalik-audio.mp3" preload="none"></audio>
+
+  <audio id="vithalAudio" src="../audio/vithal_vithal_jai_hari_vithal.mp3" loop preload="none"></audio>
+
+  <audio id="pundarikaAudio" src="../audio/pundalik-audio.mp3" preload="none"></audio>
+
   <script src="js/script.js"></script>
 </body>
 

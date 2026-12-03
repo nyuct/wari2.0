@@ -95,31 +95,108 @@ gsap.timeline({
 );
 
 
-const audio = document.getElementById("bgAudio");
 
-function playBgAudio() {
-  audio.muted = false;
-  audio.play().catch(() => {
-    console.log("Autoplay blocked, waiting for interaction");
+const audioElements = {
+  bg: document.getElementById("bgAudio"),
+  vithal: document.getElementById("vithalAudio"),
+  pundarika: document.getElementById("pundarikaAudio"),
+};
 
-    const enableSound = () => {
-      audio.play();
-      document.removeEventListener("click", enableSound);
-      document.removeEventListener("scroll", enableSound);
-    };
+let currentAudio = null;
+let audioUnlocked = false;
 
-    document.addEventListener("click", enableSound);
-    document.addEventListener("scroll", enableSound);
+// Unlock audio after the first user interaction
+function unlockAudio() {
+  audioUnlocked = true;
+
+  document.removeEventListener("click", unlockAudio);
+  document.removeEventListener("scroll", unlockAudio);
+
+  if (currentAudio) {
+    playAudio(currentAudio);
+  }
+}
+
+document.addEventListener("click", unlockAudio, { once: true });
+document.addEventListener("scroll", unlockAudio, { once: true });
+
+
+let currentAudio = null;
+let audioUnlocked = false;
+
+// Unlock audio on user interaction
+function unlockAudio() {
+  audioUnlocked = true;
+
+  document.removeEventListener("click", unlockAudio);
+  document.removeEventListener("touchstart", unlockAudio);
+
+  if (currentAudio) {
+    currentAudio.muted = false;
+    currentAudio.play().catch(() => {});
+  }
+}
+
+document.addEventListener("click", unlockAudio);
+document.addEventListener("touchstart", unlockAudio);
+
+// Play audio
+function playAudio(audioElement) {
+  if (!audioElement) return;
+
+  // Already playing this audio
+  if (currentAudio === audioElement && !audioElement.paused) {
+    return;
+  }
+
+  // Stop previous audio
+  if (currentAudio && currentAudio !== audioElement) {
+    currentAudio.pause();
+    currentAudio.currentTime = 0;
+  }
+
+  currentAudio = audioElement;
+
+  audioElement.muted = !audioUnlocked;
+
+  audioElement.play().catch((error) => {
+    console.warn("Audio playback failed:", error);
   });
 }
 
-ScrollTrigger.create({
-  trigger: ".pundalikTxt",
-  start: "top 70%", // play when the text sits in the center of the screen
+// Stop audio only if it belongs to the current trigger
+function stopAudio(audioElement) {
+  if (currentAudio !== audioElement) return;
 
-  onEnter: playBgAudio,
-  onEnterBack: playBgAudio, // also play when scrolling up into center (reverse)
-});
+  audioElement.pause();
+  audioElement.currentTime = 0;
+  currentAudio = null;
+}
+
+// Reusable ScrollTrigger
+function createAudioTrigger(trigger, audioElement) {
+  ScrollTrigger.create({
+    trigger: trigger,
+
+    // Detect complete viewport visibility range
+    start: "top bottom",
+    end: "bottom top",
+
+    onEnter: () => playAudio(audioElement),
+
+    onLeave: () => stopAudio(audioElement),
+
+    onEnterBack: () => playAudio(audioElement),
+
+    onLeaveBack: () => stopAudio(audioElement),
+  });
+}
+
+// Audio triggers
+createAudioTrigger(".pundalikTxt", audioElements.pundarika);
+createAudioTrigger(".map-box", audioElements.vithal);
+createAudioTrigger(".lastSection", audioElements.pundarika);
+
 
 // Moon Effect
 // visibility code
@@ -134,11 +211,8 @@ let moonTimeline = gsap.timeline({
     scrub: true,
   },
 });
-// moonTimeline.fromTo("body", { "--overlay-opacity": 0 } , {"--overlay-opacity" : 0},"a");
-moonTimeline.fromTo("body", { "--overlay-opacity": 0 }, { "--overlay-opacity": 0, duration: 0.01 });
-moonTimeline.to(moonContainer, { opacity: 1000 }, "a");
 moonTimeline.fromTo("body", { "--overlay-opacity": 0.5 }, { "--overlay-opacity": -0.5 }, "a");
-moonTimeline.fromTo("body", { "--overlay-opacity": -0.5 }, { "--overlay-opacity": 0.5 }, "b");
+moonTimeline.to("body", { "--overlay-opacity": 0.5 }, "b");
 
 const moon = document.querySelector(".moon");
 const mask = document.querySelector(".mask");
@@ -186,6 +260,6 @@ let lastSection = gsap.timeline({
     pin: true,
   },
 });
-lastSection.fromTo("body", { "--overlay-opacity": 0 }, { "--overlay-opacity": 0 }, "a");
+// lastSection.fromTo("body", { "--overlay-opacity": 0 }, { "--overlay-opacity": 0 }, "a");
 lastSection.to(".lastImages", { top: "-3070px" }, "a");
 lastSection.to(".lastZoom", { scale: 1 }, "a");
