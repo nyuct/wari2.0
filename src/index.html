@@ -52,21 +52,55 @@
       width: 100%;
       height: 100%;
       border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #fff, #ccc);
       position: relative;
       overflow: hidden;
-      box-shadow: 0 0 40px rgba(255, 255, 255, 0.6);
+
+      background-image: url("https://www.solarsystemscope.com/textures/download/2k_moon.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+
+      box-shadow:
+        0 0 40px rgba(255, 255, 255, 0.4),
+        inset -25px -15px 40px rgba(0, 0, 0, 0.6);
+
       transition: filter 0.2s linear;
     }
 
     .mask {
       position: absolute;
       top: 0;
-      right: 100%;
+      left: -120px;
       width: 100%;
       height: 100%;
-      background: #000;
       border-radius: 50%;
+
+      background: linear-gradient(90deg,
+          #000 0%,
+          #050505 80%,
+          rgba(0, 0, 0, 0.95) 100%);
+
+      box-shadow: 0px 0 15px 15px rgb(0, 0, 0);
+
+      transform: translateX(100%);
+      transition: transform 0.1s linear;
+    }
+
+    .mask1 {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+
+      background: linear-gradient(90deg,
+          #000 0%,
+          #050505 80%,
+          rgba(0, 0, 0, 0.95) 100%);
+
+      box-shadow: 0px 0 15px 15px rgb(0, 0, 0);
+
       transform: translateX(100%);
       transition: transform 0.1s linear;
     }
@@ -118,6 +152,7 @@
     <div class="moon-container">
       <div class="moon">
         <div class="mask"></div>
+        <div class="mask1"></div>
       </div>
     </div>
     @@include('partials/navbar.html')

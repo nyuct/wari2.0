@@ -121,9 +121,6 @@ document.addEventListener("click", unlockAudio, { once: true });
 document.addEventListener("scroll", unlockAudio, { once: true });
 
 
-let currentAudio = null;
-let audioUnlocked = false;
-
 // Unlock audio on user interaction
 function unlockAudio() {
   audioUnlocked = true;
@@ -200,55 +197,6 @@ createAudioTrigger(".lastSection", audioElements.pundarika);
 
 // Moon Effect
 // visibility code
-const moonContainer = document.querySelector(".moon-container");
-
-let moonTimeline = gsap.timeline({
-  scrollTrigger: {
-    trigger: ".map-box",
-    start: "top top",
-    end: "bottom bottom",
-    markers: true,
-    scrub: true,
-  },
-});
-moonTimeline.fromTo("body", { "--overlay-opacity": 0.5 }, { "--overlay-opacity": -0.5 }, "a");
-moonTimeline.to("body", { "--overlay-opacity": 0.5 }, "b");
-
-const moon = document.querySelector(".moon");
-const mask = document.querySelector(".mask");
-
-ScrollTrigger.create({
-  trigger: ".map-box",
-  start: "top center",
-  end: "bottom center",
-  scrub: true,
-
-  onUpdate: self => {
-    const progress = self.progress; // 0 → 1 ONLY inside pathway
-
-    if (progress <= 0.5) {
-      // 🌘 Waning → 🌑
-      const p = progress * 2;
-
-      mask.style.right = "-5%";
-      mask.style.left = "auto";
-
-      mask.style.transform = `translateX(${p * 120}%)`;
-
-      // moon.style.filter = `brightness(${1 + p})`;
-    } else {
-      // 🌑 → 🌒 Waxing
-      const p = (progress - 0.5) * 2;
-
-      mask.style.left = "-5%";
-      mask.style.right = "auto";
-
-      mask.style.transform = `translateX(${(1 - p) * -120}%)`;
-
-      // moon.style.filter = `brightness(${p})`;
-    }
-  },
-});
 
 let lastSection = gsap.timeline({
   scrollTrigger: {
@@ -263,3 +211,19 @@ let lastSection = gsap.timeline({
 // lastSection.fromTo("body", { "--overlay-opacity": 0 }, { "--overlay-opacity": 0 }, "a");
 lastSection.to(".lastImages", { top: "-3070px" }, "a");
 lastSection.to(".lastZoom", { scale: 1 }, "a");
+
+
+let moonSection = gsap.timeline({
+  scrollTrigger: {
+    trigger: ".map-box",
+    start: "top 0px",
+    end: "bottom bottom",
+    markers: true,
+    scrub: true,
+  },
+});
+moonSection.fromTo("body", { "--overlay-opacity": 0.5 }, { "--overlay-opacity": -0.5 }, "a");
+moonSection.to(".mask", { left: "0px" }, "a");
+moonSection.to(".mask1", { left: "-120px" }, "b");
+moonSection.to("body", { "--overlay-opacity": 0.5 }, "b");
+

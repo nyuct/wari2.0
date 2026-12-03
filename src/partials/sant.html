@@ -115,6 +115,7 @@
         height: 100%;
         object-fit: cover;
         z-index: 1;
+        transition: transform 2s ease;
     }
 </style>
 <div class="contentPopupsmall dehuPopup">
@@ -183,52 +184,22 @@
     let dehuPopup = gsap.timeline({
         scrollTrigger: {
             trigger: ".dehuPopup",
-            start: "100px 20%",
-            end: "100% 80%",
+            start: "0px 20%",
+            end: "100% 100%",
             scrub: true,
-            // pin: ".contentPopupsmall",
         }
     });
     dehuPopup.fromTo(".contentPopupsmall-2", { x: "-100%", duration: 1, ease: "power1.inOut" }, { x: "10%", duration: 1, ease: "power1.inOut" });
     dehuPopup.fromTo(".contentPopupsmall-3", { x: "-200%", duration: 1, ease: "power1.inOut" }, { x: "15%", duration: 1, ease: "power1.inOut" });
     dehuPopup.to(".dehuPopup-container", { x: "-20%", duration: 1, ease: "power1.inOut" });
     dehuPopup.fromTo(".contentPopupsmall-4", { x: "-300%", duration: 1, ease: "power1.inOut" }, { x: "25%", duration: 1, ease: "power1.inOut" });
-
-    // // Pin map independently
-    // gsap.timeline({
-    //     scrollTrigger: {
-    //         trigger: ".dehuPopup",
-    //         start: "100px 0%",
-    //         end: "300% 100%",
-    //         scrub: true,
-    //         pin: ".map-box",
-    //         invalidateOnRefresh: true
-    //     }
-    // });
-
-
     
     let dehuPopup1 = gsap.timeline({
         scrollTrigger: {
             trigger: ".content-underSant-container",
-            start: "100px 20%",
-            end: "100% 80%",
-            scrub: true,
-            // pin: true,
-            // markers: true,
+            start: "100px 50%",
+            end: "100% 50%",
         }
     });
-    dehuPopup1.to(".content-underSant-img", { x: "-50%", duration: 1, ease: "power1.inOut" });
-
-    // // Pin map independently
-    // gsap.timeline({
-    //     scrollTrigger: {
-    //         trigger: ".content-underSant-container",
-    //         start: "100px 0%",
-    //         end: "300% 100%",
-    //         scrub: true,
-    //         pin: ".map-box",
-    //         invalidateOnRefresh: true
-    //     }
-    // });
+    dehuPopup1.to(".content-underSant-img", { x: "-50%", ease: "power2.inOut" });
 </script>
