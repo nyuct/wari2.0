@@ -1,19 +1,20 @@
 <style>
-    .indapurSec {
-        position: relative;
-        width: 100%;
-        min-height: 120vh;
-        margin-top: 100px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        overflow: hidden;
-    }
+	.indapurSec {
+		position: relative;
+		width: 100%;
+		min-height: 120vh;
+		margin-top: 100px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		overflow: hidden;
+	}
+
 	.mouse-image-trail {
 		position: absolute;
 		z-index: 9999;
-		/* width: 213px; */
-		/* height: 319px; */
+		width: 40%;
+		height: 40%;
 		pointer-events: none;
 		user-select: none;
 		object-fit: contain;
@@ -21,29 +22,152 @@
 	}
 
 	@keyframes mouse-trail-fade {
-		to { opacity: 0; transform: scale(.35); }
+		to {
+			opacity: 0;
+			transform: scale(.35);
+		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.mouse-image-trail { display: none; animation: none; }
+		.mouse-image-trail {
+			display: none;
+			animation: none;
+		}
 	}
 
-    .indapur-card-text {
-        text-align: start;
-        color: #fff;
-        font-size: 1.5rem;
-        line-height: 1.5;
-        width: 60%;
-        margin-left: auto; 
-    }
+	.indapur-card-text {
+		text-align: start;
+		color: #fff;
+		font-size: 1.5rem;
+		line-height: 1.5;
+		width: 60%;
+		margin-left: auto;
+	}
+
+	.indapur-motion-wrap {
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		display: flex;
+		align-items: flex-end;
+		justify-content: center;
+		padding-bottom: 20px;
+	}
+
+	.indapur-motion-svg {
+		width: 100%;
+		max-width: 900px;
+		height: auto;
+		overflow: visible;
+	}
+
+	#indapur-walk-path {
+		fill: none;
+		stroke: rgba(255, 255, 255, 0.2);
+		stroke-width: 0;
+		stroke-dasharray: 6 6;
+	}
 </style>
 
 <section class="indapurSec">
-    <div class="indapur-card-container">
-        <div class="indapur-card-text">
-            <p class="text-animation">When the Pandharpur Wari (the annual pilgrimage of devotees) arrives in the town of Indapur, it culminates into a massive, two-hour spiritual and cultural celebration that transforms the town into a moving temple. Lakhs of Warkaris—dressed in traditional white and carrying holy basil—converge in the area, creating a highly charged, devotional atmosphere.</p>
-        </div>
-    </div>
+	<div class="indapur-card-container">
+		<div class="indapur-card-text">
+			<p class="text-animation">When the Pandharpur Wari (the annual pilgrimage of devotees) arrives in the town
+				of Indapur, it culminates into a massive, two-hour spiritual and cultural celebration that transforms
+				the town into a moving temple. Lakhs of Warkaris—dressed in traditional white and carrying holy
+				basil—converge in the area, creating a highly charged, devotional atmosphere.</p>
+		</div>
+	</div>
+
+	<div class="indapur-motion-wrap" aria-hidden="true">
+		<svg class="indapur-motion-svg" viewBox="0 0 600 220">
+			<path id="indapur-walk-path" d="M20,120 L580,120" />
+			<svg id="indapur-walker" width="90" height="105" viewBox="0 0 240 280" overflow="visible">
+				<style>
+					.warkari { animation: walkBounce 0.7s ease-in-out infinite alternate; }
+					.leg-l { transform-origin: 108px 185px; animation: strideA 0.7s ease-in-out infinite alternate; }
+					.leg-r { transform-origin: 132px 185px; animation: strideB 0.7s ease-in-out infinite alternate; }
+					.arm-chiplya { transform-origin: 146px 106px; animation: raiseHand 0.7s ease-in-out infinite alternate; }
+					.veena { transform-origin: 96px 106px; animation: tiltVeena 0.7s ease-in-out infinite alternate; }
+					.ground { stroke-dasharray: 12 10; animation: roadMove 0.8s linear infinite; }
+
+					@keyframes walkBounce { 0% { transform: translateY(0px); } 100% { transform: translateY(-4px); } }
+					@keyframes strideA { 0% { transform: rotate(-16deg); } 100% { transform: rotate(18deg); } }
+					@keyframes strideB { 0% { transform: rotate(18deg); } 100% { transform: rotate(-16deg); } }
+					@keyframes raiseHand { 0% { transform: rotate(-6deg); } 100% { transform: rotate(8deg); } }
+					@keyframes tiltVeena { 0% { transform: rotate(-2deg); } 100% { transform: rotate(2deg); } }
+					@keyframes roadMove { from { stroke-dashoffset: 0; } to { stroke-dashoffset: 44; } }
+				</style>
+
+				<!-- <line class="ground" x1="30" y1="256" x2="210" y2="256" stroke="#CBD5E1" stroke-width="4" stroke-linecap="round" /> -->
+
+				<g class="warkari">
+					<g class="leg-l">
+						<path d="M108 185 L100 225 L94 246" fill="none" stroke="#E2E8F0" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" />
+						<ellipse cx="90" cy="248" rx="9" ry="4.5" fill="#92400E" />
+					</g>
+					<g class="leg-r">
+						<path d="M132 185 L140 225 L148 246" fill="none" stroke="#F8FAFC" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" />
+						<ellipse cx="152" cy="248" rx="9" ry="4.5" fill="#92400E" />
+					</g>
+
+					<path d="M94 102 L146 102 L152 146 L88 146 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" stroke-linejoin="round" />
+					<path d="M106 102 L122 124 M134 102 L114 128" stroke="#DC2626" stroke-width="1.5" />
+					<path d="M88 146 L152 146 L166 204 Q120 212 74 204 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" stroke-linejoin="round" />
+					<path d="M75 200 Q120 208 165 200" fill="none" stroke="#DC2626" stroke-width="3" />
+
+					<rect x="86" y="138" width="68" height="11" rx="4" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5" />
+					<line x1="88" y1="145" x2="152" y2="145" stroke="#D97706" stroke-width="1.5" />
+
+					<path d="M110 100 Q120 134 130 100" fill="none" stroke="#78350F" stroke-width="2.5" />
+					<path d="M107 100 Q120 142 133 100" fill="none" stroke="#B45309" stroke-width="2" />
+
+					<g>
+						<rect x="96" y="98" width="13" height="76" rx="2" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+						<rect x="96" y="98" width="3.5" height="76" fill="#15803D" />
+						<rect x="99.5" y="98" width="3.5" height="76" fill="#D97706" />
+						<line x1="106" y1="98" x2="106" y2="174" stroke="#DC2626" stroke-width="1.2" stroke-dasharray="3 2" />
+
+						<rect x="131" y="98" width="13" height="76" rx="2" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+						<rect x="137" y="98" width="3.5" height="76" fill="#D97706" />
+						<rect x="140.5" y="98" width="3.5" height="76" fill="#15803D" />
+						<line x1="134" y1="98" x2="134" y2="174" stroke="#DC2626" stroke-width="1.2" stroke-dasharray="3 2" />
+					</g>
+
+					<g class="arm-chiplya">
+						<path d="M146 106 L176 86 L186 52" fill="none" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" />
+						<path d="M146 106 L176 86 L186 52" fill="none" stroke="#CBD5E1" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" opacity="0.35" />
+						<path d="M180 54 L191 56" stroke="#DC2626" stroke-width="2.5" />
+						<circle cx="187" cy="46" r="5.5" fill="#C68642" />
+						<rect x="183" y="34" width="4" height="14" rx="1.5" fill="#78350F" transform="rotate(-12 185 41)" />
+						<rect x="188" y="34" width="4" height="14" rx="1.5" fill="#92400E" transform="rotate(8 190 41)" />
+					</g>
+
+					<g class="veena">
+						<path d="M96 106 L74 134 L62 110" fill="none" stroke="#FFFFFF" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" />
+						<path d="M96 106 L74 134 L62 110" fill="none" stroke="#CBD5E1" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" opacity="0.35" />
+						<line x1="112" y1="84" x2="48" y2="128" stroke="#78350F" stroke-width="6.5" stroke-linecap="round" />
+						<line x1="110" y1="82" x2="52" y2="122" stroke="#FDE68A" stroke-width="1" />
+						<ellipse cx="42" cy="132" rx="17" ry="13" transform="rotate(-34 42 132)" fill="#92400E" stroke="#78350F" stroke-width="2" />
+						<circle cx="44" cy="131" r="4" fill="#D97706" />
+						<circle cx="61" cy="108" r="5" fill="#C68642" />
+					</g>
+
+					<rect x="113" y="86" width="14" height="14" rx="4" fill="#C68642" />
+					<circle cx="120" cy="72" r="17" fill="#C68642" />
+
+					<circle cx="120" cy="61" r="2.2" fill="#FFFFFF" />
+					<circle cx="120" cy="61" r="1" fill="#DC2626" />
+					<path d="M111 67 Q114 65.5 117 67 M123 67 Q126 65.5 129 67" stroke="#1E293B" stroke-width="1.8" fill="none" stroke-linecap="round" />
+					<path d="M111 78 Q120 74 129 78 Q127 82 120 80 Q113 82 111 78 Z" fill="#1E293B" />
+
+					<path d="M98 60 Q95 42 120 42 Q145 42 142 60 Q132 64 120 62 Q108 64 98 60 Z" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2" />
+					<path d="M102 52 Q120 47 138 52 M112 43 L110 59 M128 43 L130 59" fill="none" stroke="#CBD5E1" stroke-width="1.5" />
+				</g>
+			</svg>
+		</svg>
+		
+	</div>
 
 </section>
 
@@ -91,4 +215,21 @@
 			lastY = 0;
 		});
 	})();
+
+	document.addEventListener('DOMContentLoaded', () => {
+		if (typeof gsap === 'undefined' || typeof MotionPathPlugin === 'undefined') return;
+		gsap.registerPlugin(MotionPathPlugin);
+		gsap.to('#indapur-walker', {
+			duration: 6,
+			repeat: -1,
+			yoyo: true,
+			ease: 'power1.inOut',
+			motionPath: {
+				path: '#indapur-walk-path',
+				align: '#indapur-walk-path',
+				autoRotate: true,
+				alignOrigin: [0.5, 0.5]
+			}
+		});
+	});
 </script>
